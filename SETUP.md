@@ -100,7 +100,7 @@ In Claude Code, from this folder:
 
 > Run the scan in scan/prompt.md.
 
-The first run asks for permission to use ArtifactData, Gmail, WebSearch, WebFetch and a few Python commands. Allow them for this project, so later runs go through without stopping. A run takes 5–15 minutes. Then open your dashboard.
+The first run asks for permission to use ArtifactData, Gmail, WebSearch, WebFetch and a few Python commands. Allow them for this project, so later runs go through without stopping. A run usually takes a few minutes. Then open your dashboard.
 
 Each run also writes a detailed log to the tracker's `scanlogs` collection: every candidate it considered and why it was kept or dropped, plus companies worth adding to your list. To read it, ask Claude Code: *"Show me the last scan log"*, or *"Which companies did the last scans suggest?"*.
 

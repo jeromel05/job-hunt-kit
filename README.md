@@ -1,26 +1,70 @@
 # Job hunt board
 
-A job-search tracker that fills itself. You run a scan in Claude Code twice a week. It reads the job boards of the companies you list, your LinkedIn job-alert emails and a few web searches, then scores each role against your profile. Good matches go into a dashboard that lives in your claude.ai account. It also archives roles whose posting has gone offline.
+A job-search tracker that fills itself. Twice a week you tell Claude Code to run a scan. It reads the job boards of the companies you care about, your LinkedIn job-alert emails and a few web searches, then scores each role against your profile. Good matches land in a dashboard in your claude.ai account, with a short reason for and against each. Roles whose posting has gone offline are archived for you.
 
 ![The dashboard with demo data: status counts, filters and roles ranked by fit and fun](docs/board.png)
 
-*(The screenshot shows invented demo data.)*
+*All screenshots show invented demo data.*
 
-## What you get
+## Why use it
 
-- **Dashboard** (`tracker/index.html`): a page published as a claude.ai artifact, with its own small database. It has three views:
-  - **Ranked:** sorted by overall = 0.6 × fit + 0.4 × fun.
-  - **Pipeline:** columns from "To review" to "Offer".
-  - **Watch list:** companies to keep an eye on.
+- **No more refreshing career pages.** The scan reads every board on your list in one go. 67 boards take about ten seconds.
+- **No dead links.** A new role is only added once it is confirmed on the company's own site. Roles that disappear later are archived, with the evidence.
+- **Triage in seconds.** Every role arrives with reasons for and against, so you can see at a glance which ones deserve your time.
+- **You set the rules.** Your profile, preferences and exclusions are plain text. Change a sentence and the next scan follows it.
+- **You stay in charge.** The scan never applies, contacts anyone, or changes anything in Gmail. It only reads, and writes to your tracker.
 
-  Each role has a status, notes, a "why it fits" and a "caveats" line. New roles from the scan are tagged NEW.
-- **Scan** (`scan/prompt.md`): the instructions Claude follows on each run. It reads three sources:
-  1. **Company boards.** Every board in `scan/companies.toml`, read in full through its public API (Ashby, Greenhouse, Lever, Personio, Workable, Recruitee, Teamtailor, Workday and others). This takes about 10–30 seconds for 60+ companies.
-  2. **LinkedIn job-alert emails** in your Gmail. LinkedIn is never scraped.
-  3. **About 8 web searches**, to discover new companies.
+## What a role looks like
 
-  New roles count only if they are still open on the company's own site. Tracked roles whose posting has gone offline are archived.
-- **Filters** (`scan/filters.toml`): which job titles count as relevant and which locations count as nearby. It is a coarse pre-filter; the scan judges fit itself.
+Every role the scan adds comes with a fit score (how well your profile matches the posting), a fun score (mission, team size, vibe), and two short paragraphs written for you:
+
+![An expanded role: scores, why it fits, gaps and caveats, notes and status](docs/board-detail.png)
+
+- **Why it fits** says what in the posting matches your profile.
+- **Gaps and caveats** is the honest part: requirements you don't clearly meet, a salary below your level, a posting the scan couldn't verify.
+- The line below them shows what the posting listed (salary, posted date) and when the scan last checked that the link is still open.
+
+You change the status as you go (To review → To apply → Applied → Recruiter call → Interview → Offer, or Skipped / Rejected), keep notes per role, and click "Mark seen" to clear the NEW tag. The **Pipeline** view shows the same roles as columns:
+
+![The pipeline view: roles in columns from To review to Offer](docs/board-pipeline.png)
+
+There is also a **Watch list** for companies with no fitting opening yet.
+
+## How a scan works
+
+You say "Run the scan in `scan/prompt.md`" and Claude works through these steps without further input, usually in a few minutes:
+
+1. **Reads your tracker**, so it never adds a role you already have, whatever its status.
+2. **Reads every company board** on your list through its public API (Ashby, Greenhouse, Lever, Personio, Workable, Recruitee, Workday and others).
+3. **Checks the roles you track.** A role whose id has disappeared from a board that lists every open job gets archived, unless the company re-posted it under a new id. In that case the link is updated. Where a board can't prove a role is gone, the scan also looks at the posting page and archives only if that agrees. Roles you've applied to are never touched.
+4. **Finds new roles** on those boards. Your title and location filters sort out the obviously wrong ones.
+5. **Reads your LinkedIn alert emails** from the last five days. LinkedIn itself is never scraped.
+6. **Runs about eight web searches** to find companies that aren't on your list. It confirms each role on the company's own posting; aggregator listings that can't be confirmed are dropped.
+7. **Scores and adds.** A role needs 0.6 × fit + 0.4 × fun of at least 4.5. At most 15 are added per run, best first.
+8. **Writes a log** of every candidate it considered and why it was kept or dropped, plus companies worth adding to your list.
+
+The run ends with a short report like this one:
+
+```
+Added (3)
+- Machine Learning Engineer, Medical Imaging – Lumen Health – board (fit 8.5, fun 8)
+- Data Scientist, Forest Monitoring – Fernwald – board (fit 7, fun 9)
+- Research Engineer, Audio ML – Tidepool Audio – LinkedIn alert (not verified: read before applying)
+
+Archived (1)
+- Research Scientist – Quarry Labs: id no longer in the company's job feed (all open jobs read), no similar title listed
+
+Considered and dropped: 31 board postings (location or field), 4 duplicates, 2 aggregator listings that were already expired
+Sources that failed: 1 of 67 boards (read again next time)
+```
+
+*(Invented companies. The scores are Claude's judgement against the profile you write, so treat them as a first sort and not a verdict.)*
+
+## What's in the box
+
+- **Dashboard** (`tracker/index.html`): a page published as a claude.ai artifact, with its own small database. Ranked, Pipeline and Watch list views, search, filters and per-role notes.
+- **Scan** (`scan/prompt.md`): the instructions Claude follows on each run, in plain text.
+- **Filters** (`scan/filters.toml`): which job titles count as relevant and which locations count as nearby. A coarse pre-filter; the scan judges fit itself.
 
 ## What you need
 

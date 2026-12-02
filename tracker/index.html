@@ -79,6 +79,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .controls label{display:flex; flex-direction:column; gap:3px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
 .controls textarea{min-width:min(100%,320px); flex:1 1 320px; min-height:38px; resize:vertical}
 .notes-wrap{flex:1 1 320px; display:flex; flex-direction:column; gap:3px}
+.notes-wrap textarea{flex:none; width:100%; min-width:0}  /* the .controls rule's 320px flex-basis would otherwise set its height */
 .meta{font-family:var(--font-mono); font-size:12px; color:var(--muted); grid-column:1/-1; display:flex; flex-wrap:wrap; gap:14px}
 a{color:var(--accent)}
 
