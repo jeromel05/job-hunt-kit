@@ -1,0 +1,19 @@
+# Which postings the scan looks at closely. Edit these to fit your own search.
+# All values are Python regular expressions, matched case-insensitively.
+# Test after editing:  python3 scan/fetch_jobs.py --only "<a company>"   (relevant jobs are marked with *)
+#
+# They are only a coarse pre-filter: the scan still reads each listed posting and judges fit and location
+# against the profile in scan/prompt.md. Keep them generous – a job dropped here is never seen by the scan.
+
+[titles]
+# A job title is "relevant" if it matches `relevant` and does not match `exclude`.
+# Companies with `all_roles = true` in companies.toml skip `relevant` (every non-excluded title counts).
+# The example is tuned for machine-learning / data-science roles.
+relevant = '''machine.?learning|\bML\b|\bAI\b|\bKI\b|künstliche intelligenz|artificial intelligence|deep.?learning|computer.?vision|\bvision\b|perception|data scien|applied scien|research (scientist|engineer)|scientist|foundation model|\bLLMs?\b|\bNLP\b|generative|\bMLOps\b|inference|bildverarbeitung|datenwissenschaft|imaging|neural|reinforcement|robotics|speech|audio (ml|research)|algorithm|\bmodel|computational|bioinformat'''
+exclude = '''\b(sales|account (executive|manager)|marketing|recruit\w*|talent (acquisition|pool)|intern(ship)?|praktik\w*|werkstudent\w*|working student|student assistant|hilfskraft|ausbildung|azubi|customer success|partner\w*|legal|counsel|accountant|payroll|office manager|executive assistant|business development|medical science liaison|product (manager|owner|designer)|art director|specialist|installation|people|growth|brand|events?|operations|founders?.? associate|entrepreneur|alliance|community|analyst|unsolicited|open apply|expression of interest|general application|spontaneous|designer|quality engineer|security engineer|devops|manufacturing|clinical implementation|project manager)\b'''
+
+[locations]
+# A posting's location is marked "locationOk" if it matches `near` and not `far_only`.
+# Empty locations count as near (many boards leave the field blank). The example is for Berlin.
+near = '''berlin|potsdam|germany|deutschland|hamburg|leipzig|dresden|hannover|hanover|remote|europe|emea|anywhere|^$'''
+far_only = '''^(?!.*(berlin|germany|deutschland|europe|emea)).*(united states|\bus\b|usa|canada|india|uk only|london only)'''

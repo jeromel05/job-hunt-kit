@@ -1,0 +1,445 @@
+# Company job boards read by scan/fetch_jobs.py on every scan.
+# This list is an EXAMPLE (machine-learning roles around Berlin) – replace it with the companies you care about.
+# Add a company: find its board type (see "Find a company's board" in SETUP.md and ADAPTERS in fetch_jobs.py),
+# then test with
+#   python3 scan/fetch_jobs.py --only "<name>"
+# No prompt change is needed.
+#
+# Fields: name, type, plus the type's parameters; optional "filter" (regex on title+location+url,
+# keeps only matching jobs – for multi-company boards), "domain" (a hint for scoring) and
+# "all_roles = true" (small companies where every role could fit: list every role as a candidate,
+# not only those whose title matches scan/filters.toml).
+
+# ---------- health, biology, drug discovery ----------
+[[company]]
+name = "Vara"
+type = "personio"
+sub = "vara"
+domain = "medical imaging"
+
+[[company]]
+name = "Mindpeak"
+type = "ashby"
+board = "mindpeak"
+domain = "pathology AI"
+all_roles = true
+
+[[company]]
+name = "Ada Health"
+type = "greenhouse"
+board = "adahealth"
+domain = "digital health"
+
+[[company]]
+name = "Neko Health"
+type = "ashby"
+board = "neko-health"
+domain = "medical imaging"
+
+[[company]]
+name = "mediaire"
+type = "personio"
+sub = "mediaire"
+domain = "medical imaging"
+
+[[company]]
+name = "QuantCo"
+type = "lever"
+company = "quantco-"
+domain = "ML, medical imaging (Virdx)"
+
+[[company]]
+name = "Owkin"
+type = "ashby"
+board = "owkin"
+domain = "biomedical AI"
+
+[[company]]
+name = "Inceptive"
+type = "greenhouse"
+board = "inceptive"
+domain = "AI for biology"
+all_roles = true
+
+[[company]]
+name = "InstaDeep"
+type = "html"
+url = "https://instadeep.com/about-us/careers/"
+link = 'https://instadeep\.com/job-offer/\d+'
+domain = "AI for biology"
+
+[[company]]
+name = "Aignostics"
+type = "teamtailor"
+sub = "aignostics"
+domain = "computational pathology"
+all_roles = true
+
+[[company]]
+name = "Cradle"
+type = "ashby"
+board = "cradlebio"
+domain = "AI for biology"
+all_roles = true
+
+[[company]]
+name = "Prior Labs"
+type = "ashby"
+board = "prior-labs"
+domain = "foundation models"
+all_roles = true
+
+[[company]]
+name = "Bayer"
+type = "workday"
+host = "bayer.wd103.myworkdayjobs.com"
+tenant = "bayer"
+site = "Bayer_External_Career_Site"
+search = ["machine learning", "data science", "artificial intelligence", "computer vision"]
+domain = "pharma"
+
+[[company]]
+name = "Pfizer"
+type = "workday"
+host = "pfizer.wd1.myworkdayjobs.com"
+tenant = "pfizer"
+site = "PfizerCareers"
+search = ["machine learning", "artificial intelligence", "data science"]
+domain = "pharma"
+
+[[company]]
+name = "BioNTech"
+type = "sitemap"
+url = "https://jobs.biontech.com/sitemap.xml"
+filter = "Berlin|Mainz|Marburg|Idar|Germany|Remote"
+domain = "biotech"
+
+[[company]]
+name = "Charité / BIH"
+type = "html"
+url = "https://karriere.charite.de/stellenangebote"
+link = 'https://karriere\.charite\.de/stellenangebote/detail/[\w\-]+'
+domain = "clinical research"
+
+[[company]]
+name = "DeepSpin"
+type = "personio"
+sub = "deepspin-gmbh"
+domain = "MRI"
+all_roles = true
+
+[[company]]
+name = "CuspAI"
+type = "ashby"
+board = "cuspai"
+domain = "AI for materials"
+all_roles = true
+
+[[company]]
+name = "Merantix Momentum"
+type = "personio"
+sub = "merantix-momentum"
+domain = "applied AI"
+
+[[company]]
+name = "Apheris"
+type = "personio"
+sub = "apheris"
+domain = "federated ML for drug discovery"
+all_roles = true
+
+[[company]]
+name = "Doctolib"
+type = "ashby"
+board = "doctolib"
+domain = "health tech"
+
+[[company]]
+name = "DiaMonTech"
+type = "personio"
+sub = "diamontech-ag"
+domain = "medtech"
+
+[[company]]
+name = "Synthesia"
+type = "ashby"
+board = "synthesia"
+domain = "generative video"
+
+[[company]]
+name = "Adaption"
+type = "ashby"
+board = "adaption"
+domain = "continual learning"
+all_roles = true
+
+# ---------- climate, earth observation, energy ----------
+[[company]]
+name = "Ecosia"
+type = "ashby"
+board = "ecosia.org"
+domain = "climate"
+
+[[company]]
+name = "Overstory"
+type = "ashby"
+board = "overstory"
+domain = "earth observation"
+
+[[company]]
+name = "Planet Labs"
+type = "greenhouse"
+board = "planetlabs"
+domain = "earth observation"
+
+[[company]]
+name = "UP42"
+type = "recruitee"
+sub = "up42gmbh"
+domain = "earth observation"
+
+[[company]]
+name = "LiveEO"
+type = "personio"
+sub = "liveeo-gmbh"
+domain = "earth observation"
+
+[[company]]
+name = "Nia Health"
+type = "personio"
+sub = "nia"
+domain = "digital health"
+
+[[company]]
+name = "1KOMMA5°"
+type = "personio"
+sub = "1komma5grad"
+domain = "clean energy"
+
+[[company]]
+name = "Tibber"
+type = "teamtailor"
+sub = "tibber"
+domain = "clean energy"
+
+[[company]]
+name = "ClimatePartner"
+type = "personio"
+sub = "climatepartner-gmbh"
+domain = "climate"
+
+[[company]]
+name = "Relae (formerly Pachama)"
+type = "greenhouse"
+board = "relae"
+domain = "carbon markets"
+
+[[company]]
+name = "GFZ Potsdam"
+type = "html"
+url = "https://www.gfz.de/en/career/job-offers"
+link = 'https://www\.gfz\.de/en/career/job-offers/details/\d+'
+domain = "geosciences, remote sensing"
+
+[[company]]
+name = "Enpal"
+type = "ashby"
+board = "enpal"
+domain = "clean energy"
+
+[[company]]
+name = "Development Seed"
+type = "greenhouse"
+board = "developmentseed"
+domain = "geospatial AI"
+
+[[company]]
+name = "FION Energy"
+type = "join"
+slug = "fion-energycom"
+domain = "energy"
+
+# ---------- audio, music, creative ----------
+[[company]]
+name = "Ableton"
+type = "personio"
+sub = "abletonag"
+domain = "music tech"
+
+[[company]]
+name = "Native Instruments"
+type = "pinpoint"
+sub = "inmusicbrands"
+filter = "Native Instruments|Berlin"
+domain = "music tech"
+
+[[company]]
+name = "SoundCloud"
+type = "greenhouse"
+board = "soundcloud71"
+domain = "music"
+
+[[company]]
+name = "ElevenLabs"
+type = "ashby"
+board = "elevenlabs"
+domain = "audio AI"
+
+[[company]]
+name = "Melotech"
+type = "ashby"
+board = "melotech"
+domain = "music AI"
+all_roles = true
+
+[[company]]
+name = "Audatic (Sonova)"
+type = "sitemap"
+url = "https://jobs.sonova.com/sitemap.xml"
+filter = "Audatic"
+domain = "hearing AI"
+
+# ---------- AI labs and tech ----------
+[[company]]
+name = "Hugging Face"
+type = "workable"
+account = "huggingface"
+domain = "open-source ML"
+
+[[company]]
+name = "Runway"
+type = "ashby"
+board = "runway"
+domain = "generative video"
+
+[[company]]
+name = "DeepL"
+type = "ashby"
+board = "DeepL"
+domain = "language AI"
+
+[[company]]
+name = "Aleph Alpha"
+type = "ashby"
+board = "AlephAlpha"
+domain = "foundation models"
+all_roles = true
+
+[[company]]
+name = "Inworld AI"
+type = "ashby"
+board = "inworld-ai"
+domain = "AI for games"
+
+[[company]]
+name = "Zalando"
+type = "sitemap"
+url = "https://jobs.zalando.com/sitemap.xml"
+job = '/en/jobs/(?P<id>\d+)-(?P<title>[^/]+)$'
+domain = "e-commerce, applied science"
+
+[[company]]
+name = "Perplexity"
+type = "ashby"
+board = "perplexity"
+domain = "LLM search"
+
+[[company]]
+name = "ClickHouse"
+type = "ashby"
+board = "clickhouse"
+domain = "databases"
+
+[[company]]
+name = "Fin (Intercom)"
+type = "ashby"
+board = "fin"
+domain = "LLM agents"
+
+[[company]]
+name = "Almetra"
+type = "ashby"
+board = "almetra"
+domain = "computer vision"
+all_roles = true
+
+[[company]]
+name = "LawZero"
+type = "greenhouse"
+board = "lawzero"
+domain = "AI safety"
+all_roles = true
+
+[[company]]
+name = "Scandit"
+type = "greenhouse"
+board = "scandit"
+domain = "computer vision"
+
+[[company]]
+name = "Ubiquiti"
+type = "greenhouse"
+board = "ubiquiti"
+domain = "computer vision"
+
+[[company]]
+name = "SumUp"
+type = "greenhouse"
+board = "sumup"
+domain = "fintech"
+
+[[company]]
+name = "MAIA (Prodlane)"
+type = "join"
+slug = "prodlane"
+domain = "applied AI"
+
+[[company]]
+name = "MOTOR Ai"
+type = "join"
+slug = "motor-ai"
+domain = "autonomous driving"
+
+[[company]]
+name = "Nomitri"
+type = "recruitee"
+sub = "nomitri"
+domain = "computer vision"
+
+# ---------- games ----------
+[[company]]
+name = "Wooga"
+type = "greenhouse"
+board = "wooga"
+domain = "games"
+
+[[company]]
+name = "Kolibri Games"
+type = "lever"
+company = "kolibrigames"
+domain = "games"
+
+[[company]]
+name = "Yager"
+type = "personio"
+sub = "yager"
+domain = "games"
+
+[[company]]
+name = "Klang Games"
+type = "greenhouse"
+board = "klanggames"
+domain = "games"
+
+[[company]]
+name = "InnoGames"
+type = "lever"
+company = "innogames"
+eu = true
+domain = "games"
+
+[[company]]
+name = "Goodgame Studios"
+type = "teamtailor"
+sub = "goodgamestudios"
+domain = "games"

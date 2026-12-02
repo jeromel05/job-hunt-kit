@@ -1,0 +1,52 @@
+# OPTIONAL – only for the cloud setup (docs/CLOUD.md). With the local setup you don't need it: Claude Code runs
+# scan/fetch_jobs.py itself. The job is skipped until the repo variables below are set.
+#
+# Reads every company job board in scan/companies.toml and uploads the result to the private Google Drive
+# folder that the cloud scan routine reads a few hours later.
+#
+# Keyless: Workload Identity Federation exchanges GitHub's OIDC token for a short-lived access token of the
+# service account job-scan-uploader. Google only accepts tokens from this repository (by numeric id) on main.
+# Repo variables: GCP_WIF_PROVIDER, GCP_SERVICE_ACCOUNT (printed by scan/setup_gcp_wif.sh),
+# GDRIVE_SNAPSHOT_ID, GDRIVE_MATCHER_ID (ids of the two Drive files).
+# Actions are pinned to commit SHAs (the comment gives the tag they were resolved from on 23.11.2026).
+name: Fetch job boards
+
+on:
+  schedule:
+    - cron: "40 4 * * 1,4"   # Mon + Thu 04:40 UTC = 05:40 / 06:40 Berlin, ahead of the 08:12 scan
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # lets the job request GitHub's OIDC token for Workload Identity Federation
+
+jobs:
+  fetch:
+    if: ${{ vars.GCP_WIF_PROVIDER != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - name: Fetch all boards
+        run: python3 scan/fetch_jobs.py --out snapshot/jobs.json
+      - name: Get a short-lived Google token
+        id: gcp
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed  # v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive
+          access_token_lifetime: 600s
+          create_credentials_file: false
+      - name: Upload to Google Drive
+        env:
+          GDRIVE_TOKEN: ${{ steps.gcp.outputs.access_token }}
+          GDRIVE_SNAPSHOT_ID: ${{ vars.GDRIVE_SNAPSHOT_ID }}
+          GDRIVE_MATCHER_ID: ${{ vars.GDRIVE_MATCHER_ID }}
+        run: python3 scan/publish_drive.py snapshot

@@ -1,0 +1,13 @@
+# personal data – keep out of git even in a private repo you might share
+scan/runs/
+scan/snapshot/
+tracker/snapshots/
+tracker/demo/preview.html
+# secrets – never commit
+.env
+*.key
+# OS / editor / build
+.DS_Store
+.vscode/
+__pycache__/
+node_modules/
