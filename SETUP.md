@@ -25,12 +25,16 @@ Keep everything else as it is unless you know why you're changing it. The rules 
 ## 3. What to look for: `scan/filters.toml` and `scan/companies.toml`
 
 **`filters.toml`** has two parts:
-- **Titles:** a job counts as relevant if its title matches `relevant` and doesn't match `exclude`. The example is tuned for machine-learning roles; rewrite it for your field.
+- **Titles:** a job counts as relevant if its title matches `relevant` **and does not match `exclude`**. The shipped example is for machine-learning roles, and its `exclude` list contains words that are the job in other fields (e.g. "designer", "art director", "brand", "specialist"). Review both lists, not just `relevant`.
 - **Locations:** `near` decides which locations are marked as nearby. The example is for Berlin.
 
-Keep both generous. A job the filter drops never reaches the scan.
+Keep both generous. A job the filter drops never reaches the scan. Test titles you expect to see (add German or other local-language titles too):
+```bash
+python3 scan/fetch_jobs.py --check "Brand Designer" --check "Grafikdesigner:in"
+```
+It says for each title whether it passes and, if not, which word dropped it.
 
-**`companies.toml`** is an example list of about 65 companies, mostly ML and AI around Berlin. Delete what you don't want and add the companies you care about.
+**`companies.toml`** is an example list of about 65 companies, mostly ML and AI around Berlin. Replace it with the employers you care about.
 
 ### Find a company's board
 
@@ -56,6 +60,20 @@ python3 scan/fetch_jobs.py --out /tmp/snap/jobs.json # all boards; lists any tha
 ```
 Claude Code can do this for you: *"Add <company> to scan/companies.toml and test it."*
 
+### Another field than machine learning
+
+The dashboard, the scripts and the scan's rules work for any field. What is specific to machine learning is the content, in these places:
+
+| Where | What to change |
+|---|---|
+| `scan/prompt.md` | Everything in `<<…>>`: who you are, what you want, the 8 example searches. For a creative field, say your disciplines (branding, editorial, motion, UX…), your tools, what your portfolio shows, and whether freelance or part-time work is fine. The scan scores *fit* from this text. |
+| `scan/filters.toml` | Title words, **including the `exclude` list** (see above). [`scan/examples/filters-graphic-design.toml`](scan/examples/filters-graphic-design.toml) is a worked example for graphic design with English and German titles; copy it over `filters.toml` and adjust it. |
+| `scan/companies.toml` | Delete the example boards and add your own. Remove every `all_roles = true` line you don't want: it lists every role of that company, whatever its title. Keep it for small studios and agencies whose titles don't follow a pattern. |
+| LinkedIn alerts (step 5) | Searches for your own titles and city. |
+| Screenshot and demo data | `docs/board.png` and `tracker/demo/demo-data.json` show ML roles. They are only demos; the dashboard itself has no field-specific text. |
+
+**Finding employers.** Look for employers you'd like to work for: studios, agencies, in-house teams, publishers, product companies. Many use the systems in the table above, so check a job's URL on their careers page (the Personio, join.com, Workable and Recruitee boards are common among small German employers). Employers with a plain careers page can be read with `type = "html"`. Some employers don't publish jobs on a board the scan can read at all, or only post on platforms such as Behance, Dribbble or Instagram. The scan can't read those. For them you rely on your LinkedIn alerts and the web searches in Step 3C. The scan adds a role found that way only after it finds the employer's own posting, or marks it "Not verified" if it came from a LinkedIn email. Expect a design list to be shorter and less complete than the ML example, so check the scan log's `suggestedCompanies` after the first runs and add what turns up.
+
 ## 4. Your dashboard
 
 In Claude Code, say:
@@ -71,7 +89,7 @@ To look at the page before publishing: `python3 tracker/demo/build_preview.py`, 
 ## 5. LinkedIn alerts (optional, recommended)
 
 LinkedIn can't be read automatically, so the scan uses LinkedIn's own job-alert emails instead:
-1. On LinkedIn, run a job search (e.g. "data scientist", your city), turn on **Set alert**, and choose **daily** and **email**. Repeat for 2–4 searches.
+1. On LinkedIn, run a job search (your job title and city), turn on **Set alert**, and choose **daily** and **email**. Repeat for 2–4 searches.
 2. In claude.ai, open Settings → Connectors and connect **Gmail** with the address that receives those emails.
 
 The scan only searches and reads these emails; it never sends, labels or deletes anything.

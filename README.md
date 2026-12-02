@@ -40,7 +40,7 @@ Claude will guide you through these steps:
 3. Publish your dashboard.
 4. Run the first scan.
 
-[SETUP.md](SETUP.md) has the same steps written out if you want to do them yourself.
+[SETUP.md](SETUP.md) has the same steps written out if you want to do them yourself. It also has a checklist for fields other than machine learning, with a worked example for graphic design: the example lists and filters are for ML in Berlin and need replacing.
 
 After that, a scan is one sentence in Claude Code, for example on Monday and Thursday mornings:
 
@@ -85,7 +85,7 @@ Repeat steps 2 and 3 whenever you like, for example from a scheduled job (`cron`
 | `tracker/SCHEMA.md` | Fields and status values of the dashboard's database |
 | `tracker/demo/` | Demo data and `build_preview.py`, to open the page in a browser without Claude |
 | `scan/prompt.md` | The scan instructions; fill in the `<<…>>` parts |
-| `scan/filters.toml` | Relevant job titles and nearby locations |
+| `scan/filters.toml` | Relevant job titles and nearby locations. `scan/examples/` has an example for graphic design |
 | `scan/companies.toml` | The company job boards to read (an example list; make it yours) |
 | `scan/fetch_jobs.py` | Reads every board into one snapshot (standard library only) |
 | `scan/match_tracker.py` | Compares the snapshot with your tracker: still open, moved, closed, or new |

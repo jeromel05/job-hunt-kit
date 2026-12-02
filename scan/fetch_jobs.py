@@ -9,6 +9,7 @@ job pages) and lists every open job, so the routine only has to compare and judg
   python3 scan/fetch_jobs.py                      # all companies -> scan/snapshot/jobs.json
   python3 scan/fetch_jobs.py --only "Prior Labs"  # one company, printed, nothing written
   python3 scan/fetch_jobs.py --out other.json
+  python3 scan/fetch_jobs.py --check "Brand Designer"   # would this title pass scan/filters.toml?
 
 Which titles count as relevant and which locations as nearby: scan/filters.toml.
 
@@ -270,7 +271,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="fetch one company by name and print its jobs")
     ap.add_argument("--out", default=str(HERE / "snapshot" / "jobs.json"))
+    ap.add_argument("--check", metavar="TITLE", action="append", help="test job titles against filters.toml and exit")
     a = ap.parse_args()
+    if a.check:
+        for t in a.check:
+            r, x = RELEVANT.search(t), EXCLUDE.search(t)
+            verdict = "relevant" if r and not x else "dropped: matches `exclude` (%s)" % x.group(0) if x else "dropped: matches nothing in `relevant`"
+            print(f"{t!r:45} {verdict}")
+        return
     companies = tomllib.loads((HERE / "companies.toml").read_text())["company"]
     if a.only:
         companies = [c for c in companies if c["name"].lower() == a.only.lower()]

@@ -1,0 +1,15 @@
+# Example for another field: graphic / visual / brand design (English and German titles).
+# Copy it over scan/filters.toml, then adjust: python3 scan/fetch_jobs.py --check "Brand Designer"
+#
+# Note that `exclude` removes titles even when `relevant` matches. The ML default excludes "designer",
+# "art director", "brand", "marketing" and "specialist" – words that are your job here – so don't merge the two.
+
+[titles]
+relevant = '''graphic|grafik|visual design|visuelle|brand design|brand identity|communication design|kommunikationsdesign|art direct|creative|kreativ|designer|design lead|head of design|illustrat|typograph|typo\b|layout|editorial|mediengestalt|gestalter|motion|packaging|verpackung|ux|ui\b|product design|web design|digital design|social media design|presentation design'''
+exclude = '''\b(sales|account (executive|manager)|recruit\w*|talent (acquisition|pool)|intern(ship)?|praktik\w*|werkstudent\w*|working student|student assistant|hilfskraft|ausbildung|azubi|customer success|legal|counsel|accountant|payroll|office manager|executive assistant|business development|unsolicited|open apply|expression of interest|general application|spontaneous|devops|manufacturing|project manager|interior\w*|fashion\w*|industrial design\w*|hardware)\b'''
+
+[locations]
+# Change to your city. "near" counts as nearby; "far_only" (matches only if none of the near-words is present)
+# marks places you rule out. Empty locations count as near.
+near = '''berlin|potsdam|germany|deutschland|hamburg|leipzig|dresden|hannover|hanover|remote|europe|emea|anywhere|^$'''
+far_only = '''^(?!.*(berlin|germany|deutschland|europe|emea)).*(united states|\bus\b|usa|canada|india|uk only|london only)'''

@@ -1,6 +1,10 @@
 # Which postings the scan looks at closely. Edit these to fit your own search.
 # All values are Python regular expressions, matched case-insensitively.
-# Test after editing:  python3 scan/fetch_jobs.py --only "<a company>"   (relevant jobs are marked with *)
+# Test after editing:
+#   python3 scan/fetch_jobs.py --check "Some Job Title" --check "Another Title"   (does it pass? which word dropped it?)
+#   python3 scan/fetch_jobs.py --only "<a company>"   (every job of one board; relevant ones are marked with *)
+# Another field than machine learning? Don't just edit `relevant`: `exclude` below drops words such as
+# "designer", "brand" or "specialist". See scan/examples/ for a worked example and SETUP.md.
 #
 # They are only a coarse pre-filter: the scan still reads each listed posting and judges fit and location
 # against the profile in scan/prompt.md. Keep them generous – a job dropped here is never seen by the scan.
@@ -8,7 +12,7 @@
 [titles]
 # A job title is "relevant" if it matches `relevant` and does not match `exclude`.
 # Companies with `all_roles = true` in companies.toml skip `relevant` (every non-excluded title counts).
-# The example is tuned for machine-learning / data-science roles.
+# The example is tuned for machine-learning / data-science roles. Check `exclude` for words that are YOUR job.
 relevant = '''machine.?learning|\bML\b|\bAI\b|\bKI\b|künstliche intelligenz|artificial intelligence|deep.?learning|computer.?vision|\bvision\b|perception|data scien|applied scien|research (scientist|engineer)|scientist|foundation model|\bLLMs?\b|\bNLP\b|generative|\bMLOps\b|inference|bildverarbeitung|datenwissenschaft|imaging|neural|reinforcement|robotics|speech|audio (ml|research)|algorithm|\bmodel|computational|bioinformat'''
 exclude = '''\b(sales|account (executive|manager)|marketing|recruit\w*|talent (acquisition|pool)|intern(ship)?|praktik\w*|werkstudent\w*|working student|student assistant|hilfskraft|ausbildung|azubi|customer success|partner\w*|legal|counsel|accountant|payroll|office manager|executive assistant|business development|medical science liaison|product (manager|owner|designer)|art director|specialist|installation|people|growth|brand|events?|operations|founders?.? associate|entrepreneur|alliance|community|analyst|unsolicited|open apply|expression of interest|general application|spontaneous|designer|quality engineer|security engineer|devops|manufacturing|clinical implementation|project manager)\b'''
 

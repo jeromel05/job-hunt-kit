@@ -4,7 +4,7 @@ You are scanning for new job postings for <<YOUR NAME>> and adding good matches 
 Your very first action: run `date -u +%Y-%m-%dT%H:%M:%SZ` with the Bash tool. Use the date it prints (call it NOW) for every timestamp you write. Never invent a time. Today's date for "source" is the date part of NOW. Then, from the repository root, run `mkdir -p scan/runs/<NOW with ":" replaced by "-"> && cd $_ && pwd`; the folder it prints (call it SCAN) is where all files of this run go. Give tools absolute paths under it, never "~". The repository root (call it REPO) is the folder that contains scan/ and tracker/.
 
 ## Who I am
-<<Replace this paragraph with 4–8 sentences about you: field and current role, years of experience, strongest skills and tools, notable projects or publications, languages, work permit / citizenship, degree. The scan scores "fit" against this, so be concrete.
+<<Replace this paragraph with 4–8 sentences about you: field and current role, years of experience, strongest skills and tools, notable projects or publications, languages, work permit / citizenship, degree. The scan scores "fit" against this, so be concrete. In a creative field, name your disciplines, tools and what your portfolio shows.
 Example: "Data scientist in Hamburg, 5 years of experience in retail forecasting and causal inference. Strong in Python, SQL, time-series models and A/B testing; built the demand-forecasting service used by 300 stores. German and English fluent; EU citizen; MSc in statistics.">>
 
 ## What I want
