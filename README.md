@@ -48,6 +48,35 @@ After that, a scan is one sentence in Claude Code, for example on Monday and Thu
 
 Want it to run on its own, with your computer off? [docs/CLOUD.md](docs/CLOUD.md) sets up a scheduled cloud routine plus a GitHub Action. This is optional and takes more setup.
 
+## Without Claude
+
+Partly. Two things need Claude (or another capable language model), and nothing in this repo can replace them:
+- **The dashboard as a live tracker.** The page is published to claude.ai, which provides its database.
+- **The judgement in the scan.** Scoring fit and fun against your profile, reading LinkedIn alert emails, and the discovery web searches are done by Claude.
+
+Everything mechanical works with plain Python 3.11 or newer and a browser, so you can run a manual version of the same workflow:
+
+1. **Make it yours.** Edit `scan/companies.toml` and `scan/filters.toml` as described in [SETUP.md](SETUP.md) (steps 1 and 3). `scan/prompt.md` is for Claude, so you can ignore it.
+2. **Read all boards.**
+   ```bash
+   python3 scan/fetch_jobs.py --out scan/snapshot/jobs.json
+   ```
+   This writes `scan/snapshot/relevant_jobs.md`, a table of every relevant posting at every board. It is readable as it is, and you can sort and filter it in any editor.
+3. **List only the postings you haven't seen.** Keep one tiny JSON file per role you have looked at, whatever you decided about it, in a folder `scan/tracked/`:
+   ```json
+   {"company": "Acme", "role": "Data Scientist", "link": "https://jobs.example.com/123", "status": "To review"}
+   ```
+   `company` must match the `name` in `companies.toml`. Then:
+   ```bash
+   mkdir -p scan/tracked
+   python3 scan/match_tracker.py --jobs scan/tracked --snapshot scan/snapshot/jobs.json --new > scan/snapshot/new.json
+   python3 -c "import json; [print(c['company'], '|', c['title'], '|', c['location'], '|', c['url']) for c in json.load(open('scan/snapshot/new.json'))['candidates'] if c['locationOk']]"
+   ```
+   The second command prints the new postings in your nearby locations. Without `--new`, the same script tells you for each tracked role with status "To review" or "To apply" whether it is still open, was re-posted, or is closed.
+4. **Track your applications.** Run `python3 tracker/demo/build_preview.py --local` and open `tracker/local.html` in a browser. It is the same dashboard, with an empty tracker that is saved in your browser (not in the repo). Add roles with the "Add a role by hand" form. Clearing the browser's site data deletes them, so back them up by running `localStorage.getItem("job-hunt-local")` in the browser's developer console and saving the output.
+
+Repeat steps 2 and 3 whenever you like, for example from a scheduled job (`cron` on a Mac or Linux, Task Scheduler on Windows). Scoring is up to you.
+
 ## Files
 
 | Path | What |
@@ -65,4 +94,8 @@ Want it to run on its own, with your computer off? [docs/CLOUD.md](docs/CLOUD.md
 
 ## Privacy
 
-Once you fill in the prompt, this folder holds your profile, and the scan's working files hold your tracker data. `scan/runs/` and `tracker/snapshots/` are gitignored. If you push this folder to GitHub, keep the repository private.
+Once you fill in the prompt, this folder holds your profile, and the scan's working files hold your tracker data. `scan/runs/`, `scan/tracked/`, `scan/snapshot/` and `tracker/snapshots/` are gitignored. If you push your filled-in copy to GitHub, keep that repository private.
+
+## License
+
+[MIT](LICENSE)

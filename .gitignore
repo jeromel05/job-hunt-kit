@@ -1,8 +1,10 @@
 # personal data – keep out of git even in a private repo you might share
 scan/runs/
 scan/snapshot/
+scan/tracked/
 tracker/snapshots/
 tracker/demo/preview.html
+tracker/local.html
 # secrets – never commit
 .env
 *.key
